@@ -28,7 +28,7 @@
 
 [**Web サイト**](https://fluxdown.com) · [**ダウンロード**](https://fluxdown.com/#download) · [**変更履歴**](https://fluxdown.com/changelog) · [**FAQ**](https://fluxdown.com/faq) · [**フィードバック**](https://fluxdown.com/feedback)
 
-[English](README.md) | [简体中文](README.zh-CN.md) | **日本語**
+[繁體中文](README.md) | [English](README.en.md) | [简体中文](README.zh-CN.md) | **日本語**
 
 </div>
 

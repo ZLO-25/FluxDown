@@ -4,14 +4,14 @@
 
 # FluxDown
 
-### Downloads, Supercharged.
+### 下載，全面加速。
 
-*A blazing fast, multi-protocol download manager — the free & open-source IDM alternative.*
+*極速多協定下載管理器 —— 免費開源的 IDM 替代方案。*
 
 [![Latest Release](https://img.shields.io/github/v/release/zerx-lab/FluxDown?style=flat-square&color=06b6d4&label=release)](https://github.com/zerx-lab/FluxDown/releases/latest)
 [![Downloads](https://img.shields.io/github/downloads/zerx-lab/FluxDown/total?style=flat-square&color=22c55e)](https://github.com/zerx-lab/FluxDown/releases)
 [![License: AGPL-3.0](https://img.shields.io/badge/license-AGPL--3.0-blue?style=flat-square)](LICENSE)
-[![Platform](https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux%20%7C%20NAS%20%7C%20Android-8b5cf6?style=flat-square)](#installation)
+[![Platform](https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux%20%7C%20NAS%20%7C%20Android-8b5cf6?style=flat-square)](#安裝)
 [![Rust](https://img.shields.io/badge/engine-Rust-f74c00?style=flat-square&logo=rust)](native/engine)
 [![GPUI](https://img.shields.io/badge/desktop-GPUI-f74c00?style=flat-square&logo=rust)](crates/app)
 [![Android](https://img.shields.io/badge/mobile-Kotlin%20%2B%20Swift-02569B?style=flat-square)](mobile)
@@ -26,144 +26,144 @@
 [![Unraid CA](https://img.shields.io/badge/Unraid-CA-F15A2C?style=flat-square)](https://github.com/selfhosters/unRAID-CA-templates/blob/master/templates/fluxdown.xml)
 [![Chinese Indie Dev](https://img.shields.io/badge/Chinese%20Indie-Dev-ef4444?style=flat-square)](https://github.com/1c7/chinese-independent-developer)
 
-[**Website**](https://fluxdown.com) · [**Download**](https://fluxdown.com/#download) · [**Changelog**](https://fluxdown.com/changelog) · [**FAQ**](https://fluxdown.com/faq) · [**Feedback**](https://fluxdown.com/feedback)
+[**官網**](https://fluxdown.com) · [**下載**](https://fluxdown.com/#download) · [**更新日誌**](https://fluxdown.com/changelog) · [**常見問題**](https://fluxdown.com/faq) · [**意見回饋**](https://fluxdown.com/feedback)
 
-**English** | [简体中文](README.zh-CN.md) | [日本語](README.ja.md)
+**繁體中文** | [English](README.en.md) | [简体中文](README.zh-CN.md) | [日本語](README.ja.md)
 
 </div>
 
 ---
 
-## Highlights
+## 亮點
 
-- **Dynamic download acceleration** — Rust + Tokio engine with adaptive segmentation and slow-segment rescue
-- **Multi-protocol** — HTTP/HTTPS, FTP, BitTorrent, eD2K, HLS & DASH streaming
-- **One engine, multiple clients** — native GPUI desktop, Kotlin Android and SwiftUI iOS apps, React Web UI and CLI
-- **Browser integration** — Chrome / Edge / Firefox extension with a 3-layer interception engine, plus a userscript
-- **AI-agent ready** — built-in MCP (Model Context Protocol) server: let Claude, Cursor & other AI clients manage your downloads
-- **Automation & remote management** — RSS subscriptions, scheduled queues, webhooks, plugins and optional FluxCloud device collaboration
-- **Local-first** — free and open source, no ads, no account required for local downloads; resumable state stored locally by default
+- **動態下載加速** —— Rust + Tokio 引擎，具備自適應分段與慢速分段接管機制
+- **多協定支援** —— HTTP/HTTPS、FTP、BitTorrent、eD2K、HLS 與 DASH 串流媒體
+- **一套引擎，多種用戶端** —— 原生 GPUI 桌面版、Kotlin Android 與 SwiftUI iOS 應用程式、React Web 管理介面與 CLI
+- **瀏覽器整合** —— Chrome / Edge / Firefox 擴充功能，搭載三層下載攔截引擎，另提供使用者腳本
+- **AI 代理就緒** —— 內建 MCP（Model Context Protocol）伺服器，讓 Claude、Cursor 等 AI 用戶端直接管理下載
+- **自動化與遠端管理** —— RSS 訂閱、排程佇列、Webhook、外掛，以及選用的 FluxCloud 裝置協同
+- **本機優先** —— 免費開源、無廣告，本機下載無需帳號，續傳狀態預設儲存在本機
 
-## Features
+## 功能特色
 
-| Feature | Description |
+| 特色 | 說明 |
 |---|---|
-| **Rust-Powered Engine** | Shared Rust + Tokio engine, independent of UI and FFI, used by desktop, mobile, server and standalone CLI hosts |
-| **Smart Segmentation** | Segments split dynamically at runtime; idle workers take over slow segments |
-| **Multi-Protocol** | Dedicated engines for HTTP/HTTPS, FTP, BitTorrent (DHT/UPnP/magnet), eD2K (server + Kad DHT source finding, MD4 verification), HLS (AES-decrypt) and DASH |
-| **Queues & Speed Control** | Named queues, scheduling and token-bucket global rate limiting |
-| **Persistence & Resume** | SQLite with WAL by default; server deployments can use PostgreSQL; recover downloads from persisted state |
-| **Browser Integration** | Download interception, streaming media sniffing, Alt+Click bypass, right-click send and connection diagnostics |
-| **Desktop & Web UI** | GPUI desktop and React Web management, light/dark themes, custom themes, task details and segment visualization; desktop tray keeps the service available after the UI closes |
-| **RSS & Automation** | Feed filters, unattended downloads, JavaScript plugins, managed FFmpeg/yt-dlp components and task-event webhooks |
-| **Remote Devices** | Optional FluxCloud account, settings sync and remote task management, plus LAN device pairing and direct connections |
-| **APIs & CLI** | REST/OpenAPI, aria2-compatible JSON-RPC, MCP with 12 tools, and a CLI for scripts or standalone downloads |
+| **Rust 驅動引擎** | 桌面版、行動版、伺服器與獨立 CLI 宿主共用 Rust + Tokio 引擎，不依賴 UI 或 FFI |
+| **智慧分段** | 執行期動態拆分分段，閒置 worker 自動接管慢速分段 |
+| **多協定支援** | HTTP/HTTPS、FTP、BitTorrent（DHT/UPnP/磁力連結）、eD2K（伺服器 + Kad DHT 尋源、MD4 校驗）、HLS（AES 解密）、DASH 專屬引擎 |
+| **佇列與速度控制** | 命名佇列、排程調度與 Token bucket 全域限速 |
+| **持久化與續傳** | 預設使用 SQLite（WAL 模式），伺服器部署可使用 PostgreSQL；可從已持久化的狀態恢復下載 |
+| **瀏覽器整合** | 下載攔截、串流媒體資源嗅探、Alt+Click 略過、右鍵傳送與連線診斷 |
+| **桌面與 Web 介面** | GPUI 桌面版與 React Web 管理介面，支援深淺主題、自訂主題、任務詳情與分段視覺化；桌面系統列圖示可在關閉介面後持續提供服務 |
+| **RSS 與自動化** | 訂閱篩選、無人值守下載、JavaScript 外掛、受管 FFmpeg/yt-dlp 元件與任務事件 Webhook |
+| **遠端裝置** | 選用的 FluxCloud 帳號、設定同步與遠端任務管理，以及區域網路裝置配對與直連 |
+| **API 與 CLI** | REST/OpenAPI、aria2 相容 JSON-RPC、內含 12 個工具的 MCP，以及適用於腳本或獨立下載的 CLI |
 
-**Privacy:** local downloads do not require a FluxCloud account. Cloud features are optional. Anonymous installation and daily-active statistics are controlled by `analytics_enabled` and can be disabled; they do not collect download/task information. This is not a zero-telemetry application.
+**隱私說明：** 本機下載不需要 FluxCloud 帳號，雲端功能皆為選用。匿名安裝與每日活躍統計由 `analytics_enabled` 設定控制，可自由關閉，且不收集下載或任務資訊；本專案並非零遙測應用程式。
 
 ## FluxDown vs. IDM
 
 | | FluxDown | IDM |
 |---|:---:|:---:|
-| Price | **Free & open source** | $24.95 + renewals |
-| Open source | Yes (AGPL-3.0) | No |
-| Platforms | Windows / macOS / Linux / NAS / Android | Windows only |
-| BitTorrent & magnet | Yes | No |
-| eD2K / eMule links | Yes | No |
-| HLS / DASH streaming | Yes | Partial |
-| Dynamic segmentation | Yes | Yes |
-| Browser extension | Chrome / Edge / Firefox | Yes |
-| Ads | **None** | — |
+| 價格 | **免費開源** | $24.95 + 續約費用 |
+| 開源 | 是（AGPL-3.0） | 否 |
+| 平台 | Windows / macOS / Linux / NAS / Android | 僅限 Windows |
+| BitTorrent 與磁力連結 | 支援 | 不支援 |
+| eD2K / eMule 連結 | 支援 | 不支援 |
+| HLS / DASH 串流媒體 | 支援 | 部分支援 |
+| 動態分段 | 支援 | 支援 |
+| 瀏覽器擴充功能 | Chrome / Edge / Firefox | 支援 |
+| 廣告 | **無** | — |
 
-## Installation
+## 安裝
 
-Grab the latest build from [**GitHub Releases**](https://github.com/zerx-lab/FluxDown/releases/latest) or [**fluxdown.com**](https://fluxdown.com/#download):
+從 [**GitHub Releases**](https://github.com/zerx-lab/FluxDown/releases/latest) 或 [**fluxdown.com**](https://fluxdown.com/#download) 取得最新版本：
 
-| Platform | Packages |
+| 平台 | 安裝套件 |
 |---|---|
-| **Windows** (x64 / ARM64) | `setup.exe` installer · portable `.zip` |
-| **macOS** (Intel / Apple Silicon) | `.dmg` · portable `.tar.gz` |
-| **Linux** (x64) | `.AppImage` · `.deb` · Arch `.pkg.tar.zst` · portable `.tar.gz` |
-| **Android** (arm64-v8a / armeabi-v7a / x86_64) | per-ABI `.apk` · universal `.apk` |
-| **NAS / Server** (headless, x64 / ARM64) | [Docker](https://ghcr.io/zerx-lab/fluxdown-server) · Synology DSM 6/7 `.spk` · QNAP `.qpkg` · OpenWrt `.apk` (25.12+) / `.ipk` · Unraid CA template · CasaOS / ZimaOS app store |
+| **Windows**（x64 / ARM64） | `setup.exe` 安裝程式 · 免安裝版 `.zip` |
+| **macOS**（Intel / Apple Silicon） | `.dmg` · 免安裝版 `.tar.gz` |
+| **Linux**（x64） | `.AppImage` · `.deb` · Arch `.pkg.tar.zst` · 免安裝版 `.tar.gz` |
+| **Android**（arm64-v8a / armeabi-v7a / x86_64） | 分架構 `.apk` · 通用 `.apk` |
+| **NAS / 伺服器**（無頭模式，x64 / ARM64） | [Docker](https://ghcr.io/zerx-lab/fluxdown-server) · 群暉 DSM 6/7 `.spk` · QNAP `.qpkg` · OpenWrt `.apk`（25.12 起）/ `.ipk` · Unraid CA 範本 · CasaOS / ZimaOS 應用商店 |
 
-### Browser Extension
+### 瀏覽器擴充功能
 
-Install the extension so FluxDown takes over browser downloads automatically:
+安裝擴充功能後，FluxDown 會自動接管瀏覽器下載：
 
 [<img src="https://img.shields.io/badge/Chrome-Web%20Store-4285F4?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Chrome Web Store" />](https://chromewebstore.google.com/detail/fluxdown/meleenglfggcmcajknpeeeiobnpfmahc)
 [<img src="https://img.shields.io/badge/Edge-Add--ons-0078D4?style=for-the-badge&logo=microsoftedge&logoColor=white" alt="Edge Add-ons" />](https://microsoftedge.microsoft.com/addons/detail/fluxdown/nglkkjbogjghekbhhcnccnpfedjbdhhd)
 [<img src="https://img.shields.io/badge/Firefox-Add--ons-FF7139?style=for-the-badge&logo=firefoxbrowser&logoColor=white" alt="Firefox Add-ons" />](https://addons.mozilla.org/firefox/addon/fluxdown)
 
-The extension connects to the desktop agent through Native Messaging. A [Tampermonkey userscript](userscript/) is also available.
+擴充功能透過 Native Messaging 連線至桌面端 agent。另有 [Tampermonkey 使用者腳本](userscript/) 可供使用。
 
-### NAS / Server
+### NAS / 伺服器
 
-The current headless service is **`fluxdown-agent --server` + `fluxdownd`**, with an embedded Web UI. The Docker image retains the name `ghcr.io/zerx-lab/fluxdown-server`.
+目前的無頭服務採用 **`fluxdown-agent --server` + `fluxdownd`**，並內嵌 Web 管理介面。Docker 映像檔維持 `ghcr.io/zerx-lab/fluxdown-server` 名稱。
 
-From a checkout, use the supplied [Compose configuration](docker/docker-compose.yml):
+複製儲存庫後，可使用內附的 [Compose 設定](docker/docker-compose.yml)：
 
 ```shell
 docker compose -f docker/docker-compose.yml up -d
 ```
 
-Open `http://<server>:17800/` and set an access key in the first-run wizard. The key must contain 8–128 visible ASCII characters, including both a letter and a digit. Set it up on a trusted network before exposing the service; use an HTTPS reverse proxy for remote access.
+開啟 `http://<伺服器>:17800/`，在首次啟動精靈中設定存取金鑰。金鑰須為 8–128 個 ASCII 可見字元，且同時包含英文字母與數字。請先在可信網路完成初始化再對外開放服務；遠端存取應搭配 HTTPS 反向代理。
 
-- Server mode listens on `[::]:17800` (IPv4 + IPv6, falling back to `0.0.0.0` without IPv6) by default; override it with `FLUXDOWN_BIND`.
-- For unattended setup, supply `FLUXDOWN_TOKEN` through your deployment environment or secret manager, not a committed file. It initializes the key only if one has not already been set.
-- Persist `/data` for the database, logs and access key, and `/root/Downloads` for downloads. The supplied Compose file uses a named data volume and `docker/downloads/` on the host.
-- Prefer SSD/cache storage for `/data` if download disks need to sleep.
-- Native deployments must keep `fluxdown-agent` and `fluxdownd` in the same directory.
+- server 模式預設監聽 `[::]:17800`（IPv4 + IPv6，無 IPv6 時回退至 `0.0.0.0`），可透過 `FLUXDOWN_BIND` 修改。
+- 無人值守部署可透過部署環境變數或密鑰管理器提供 `FLUXDOWN_TOKEN`，請勿將真實金鑰寫入提交的檔案。此變數僅在尚未設定金鑰時於初始化階段生效。
+- 請持久化 `/data`（資料庫、日誌、存取金鑰）與 `/root/Downloads`（下載檔案）。內附 Compose 設定使用命名資料卷，下載目錄對應至宿主機的 `docker/downloads/`。
+- 若下載硬碟需要休眠，建議將 `/data` 放置於 SSD 或快取儲存池。
+- 原生部署須將 `fluxdown-agent` 與 `fluxdownd` 置於同一目錄。
 
-## CLI & HTTP APIs
+## CLI 與 HTTP API
 
-The `fluxdown` CLI connects to the running desktop or server HTTP API by default. On desktop, enable the management API in Settings → API Service first. Supply the access key via `FLUXDOWN_TOKEN`; use `FLUXDOWN_URL` or `--url` to select a remote server.
+`fluxdown` CLI 預設透過 HTTP API 連線至執行中的桌面端或伺服器。桌面端需先於「設定 → API 服務」啟用管理 API。透過 `FLUXDOWN_TOKEN` 提供存取金鑰，並透過 `FLUXDOWN_URL` 或 `--url` 指定遠端伺服器。
 
 ```shell
 fluxdown ping
 fluxdown add "https://example.com/file.zip"
 fluxdown --json list
 
-# Standalone mode: embed the engine instead of connecting to a service
+# 獨立模式：直接內嵌引擎，不連線至服務
 fluxdown add --local "https://example.com/file.zip"
 ```
 
-Standalone mode cannot share a data directory with a running engine: stop the service using that directory first.
+獨立模式無法與執行中的引擎共用資料目錄，請先停止使用該目錄的服務。
 
-| Interface | Endpoint | Purpose |
+| 介面 | 端點 | 用途 |
 |---|---|---|
-| REST management API | `/api/v1/*` | Tasks, queues, RSS and other management operations |
-| OpenAPI | `/api/v1/openapi.json` | Machine-readable API schema |
-| aria2-compatible JSON-RPC | `/jsonrpc` (HTTP / WebSocket) | Integration with aria2-compatible clients |
-| MCP | `/mcp` | AI-agent tools |
-| Official UI protocol | `/rpc` (WebSocket) | GPUI/Web gateway; distinct from the aria2 API |
+| REST 管理 API | `/api/v1/*` | 任務、佇列、RSS 等管理操作 |
+| OpenAPI | `/api/v1/openapi.json` | 機器可讀的 API 規格 |
+| aria2 相容 JSON-RPC | `/jsonrpc`（HTTP / WebSocket） | 整合 aria2 相容用戶端 |
+| MCP | `/mcp` | AI 代理工具 |
+| 官方 UI 協定 | `/rpc`（WebSocket） | GPUI/Web 閘道，與 aria2 API 不同 |
 
-Desktop defaults to `127.0.0.1:17800`, with management API and MCP disabled until enabled. Server mode enables both by default and requires an access key. See the [OpenAPI specification](website-v2/public/openapi.json) for the REST contract.
+桌面端預設監聽 `127.0.0.1:17800`，管理 API 與 MCP 需手動開啟；server 模式預設同時啟用兩者，並要求提供存取金鑰。REST 契約詳見 [OpenAPI 規格](website-v2/public/openapi.json)。
 
-## MCP Server (Model Context Protocol)
+## MCP 伺服器（Model Context Protocol）
 
-FluxDown ships a built-in **MCP server** so AI agents (Claude Desktop, Cursor, Cline, …) can manage downloads via the [Model Context Protocol](https://modelcontextprotocol.io). It implements a stateless **Streamable HTTP** subset (JSON-RPC 2.0 over `POST /mcp`) on the same API port — no separate MCP process needed.
+FluxDown 內建 **MCP 伺服器**，讓 AI 代理（Claude Desktop、Cursor、Cline 等）能透過 [Model Context Protocol](https://modelcontextprotocol.io) 管理下載。此實作為無狀態 **Streamable HTTP** 子集（`POST /mcp` 上的 JSON-RPC 2.0），共用同一個 API 連接埠，無需額外的 MCP 程序。
 
-- **Endpoint**: `http://127.0.0.1:17800/mcp` for the default desktop configuration; use your server address for headless deployments
-- **Auth**: Bearer token (`Authorization: Bearer <token>` or `X-FluxDown-Token`), shared with the management API
-- **Enable**: Settings → API Service → toggle *MCP endpoint* (a token is generated automatically); the headless server enables it by default
+- **端點**：桌面端預設組態為 `http://127.0.0.1:17800/mcp`；無頭部署請使用伺服器位址
+- **驗證**：Bearer token（`Authorization: Bearer <token>` 或 `X-FluxDown-Token`），與管理 API 共用
+- **啟用方式**：設定 → API 服務 → 開啟 *MCP 端點*（將自動產生 token）；無頭伺服器預設啟用
 
-### Tools (12)
+### 工具（12 個）
 
-| Tool | Description |
+| 工具 | 說明 |
 |---|---|
-| `download_add` | Create a download task (HTTP/HTTPS, FTP, magnet, BitTorrent) |
-| `download_list` | List tasks with progress/speed/status, optional status filter |
-| `download_get` | Get a single task by ID |
-| `download_pause` / `download_resume` | Pause / resume one task |
-| `download_pause_all` / `download_resume_all` | Pause / resume all tasks |
-| `download_remove` | Remove a task, optionally deleting downloaded files |
-| `queue_list` | List named queues and their configuration |
-| `rss_list` | List RSS subscriptions with their configuration and runtime state |
-| `rss_add` | Subscribe to an RSS feed and start polling it on a schedule |
-| `rss_remove` | Delete an RSS subscription and the items it collected |
+| `download_add` | 新增下載任務（HTTP/HTTPS、FTP、磁力連結、BitTorrent） |
+| `download_list` | 列出任務（含進度/速度/狀態），可依狀態篩選 |
+| `download_get` | 依 ID 查詢單一任務 |
+| `download_pause` / `download_resume` | 暫停 / 恢復單一任務 |
+| `download_pause_all` / `download_resume_all` | 暫停 / 恢復全部任務 |
+| `download_remove` | 移除任務，可選擇一併刪除磁碟檔案 |
+| `queue_list` | 列出命名佇列及其設定 |
+| `rss_list` | 列出 RSS 訂閱及其設定與執行狀態 |
+| `rss_add` | 新增 RSS 訂閱並開始定時輪詢 |
+| `rss_remove` | 刪除 RSS 訂閱及其已收集項目 |
 
-### Client configuration
+### 用戶端設定
 
 ```json
 {
@@ -176,71 +176,71 @@ FluxDown ships a built-in **MCP server** so AI agents (Claude Desktop, Cursor, C
 }
 ```
 
-The MCP layer is implemented in [`native/api/src/mcp.rs`](native/api/src/mcp.rs) on top of the same `ApiHost` trait that powers the REST management API and aria2-compatible JSON-RPC.
+MCP 層實作於 [`native/api/src/mcp.rs`](native/api/src/mcp.rs)，與 REST 管理 API、aria2 相容 JSON-RPC 共用同一個 `ApiHost` trait。
 
-## Architecture
+## 架構
 
-**One Rust download engine, multiple hosts and clients.** Desktop uses `fluxdown-desktop → fluxdown-agent → fluxdownd`; headless deployments reuse the agent and daemon with a React Web UI. Native Android and iOS clients connect through UniFFI (`native/mobile`), using an embedded agent and daemon for local downloads or `/rpc` for remote hosts.
+**一套 Rust 下載引擎，多個宿主與用戶端。** 桌面端鏈路為 `fluxdown-desktop → fluxdown-agent → fluxdownd`；無頭部署複用 agent 與 daemon，提供 React Web 管理介面。原生 Android / iOS 用戶端透過 UniFFI（`native/mobile`）接入，本機下載使用程序內嵌的 agent + daemon，遠端主機則走 `/rpc`。
 
 ```mermaid
 flowchart TD
-    UI["GPUI desktop"] -->|"WebSocket /rpc"| AGENT["fluxdown-agent — UI gateway and desktop shell"]
-    WEB["React Web UI"] -->|"WebSocket /rpc"| AGENT
-    EXT["Browser Extension (WXT)"] -->|Native Messaging| NMH["fluxdown_nmh"]
+    UI["GPUI 桌面版"] -->|"WebSocket /rpc"| AGENT["fluxdown-agent — UI 閘道與桌面外殼"]
+    WEB["React Web 介面"] -->|"WebSocket /rpc"| AGENT
+    EXT["瀏覽器擴充功能 (WXT)"] -->|Native Messaging| NMH["fluxdown_nmh"]
     NMH --> AGENT
     CLI["fluxdown CLI"] -->|"HTTP API"| AGENT
-    AGENT -->|"Authenticated JSON-RPC"| DAEMON["fluxdownd — download core"]
+    AGENT -->|"含驗證的 JSON-RPC"| DAEMON["fluxdownd — 下載核心"]
     DAEMON --> ENGINE["fluxdown_engine"]
-    MOBILE["Native Android / iOS"] -->|"UniFFI"| CORE["fluxdown_mobile"]
-    CORE -->|"embedded or remote"| AGENT
+    MOBILE["原生 Android / iOS"] -->|"UniFFI"| CORE["fluxdown_mobile"]
+    CORE -->|"程序內或遠端"| AGENT
     LOCAL["fluxdown add --local"] --> ENGINE
     ENGINE --> PROTOCOLS["HTTP/HTTPS, FTP, BitTorrent, eD2K, HLS, DASH"]
     ENGINE --> DB[("SQLite / PostgreSQL")]
 ```
 
-- **Daemon owns downloads:** engine, download database, queues, RSS, plugins and webhooks.
-- **Agent owns integration:** UI gateway, FluxCloud account/sync, device collaboration, browser capture and desktop tray/lifecycle.
-- **Shared contracts:** `native/protocol` defines transport-independent DTOs, methods and events; `native/api` exposes REST, aria2 and MCP through `ApiHost`, without depending on the engine.
-- **Engine independence:** `EventSink` and `HostSelection` connect the engine to hosts. Only one engine may write to a data directory at a time; the diagram shows alternative hosts, not concurrent writers.
+- **daemon 掌管下載事實：** 引擎、下載資料庫、佇列、RSS、外掛與 Webhook。
+- **agent 負責外部整合：** UI 閘道、FluxCloud 帳號與同步、裝置協同、瀏覽器攔截、桌面系統列與生命週期管理。
+- **共用協定契約：** `native/protocol` 定義與傳輸無關的 DTO、方法與事件；`native/api` 透過 `ApiHost` 提供 REST、aria2 與 MCP，不依賴引擎。
+- **引擎獨立性：** 透過 `EventSink` 與 `HostSelection` 對接宿主。同一資料目錄同時僅允許單一引擎寫入；架構圖呈現的是可選宿主，並非多個宿主同時寫入同一資料庫。
 
-| Layer | Tech | Path |
+| 層級 | 技術棧 | 路徑 |
 |---|---|---|
-| Desktop UI | Rust + GPUI; app composition and capability crates | [`crates/`](crates), [`crates/app/`](crates/app) |
-| Agent / daemon | UI gateway and headless host / download core | [`native/agent/`](native/agent), [`native/daemon/`](native/daemon) |
-| Shared protocol / HTTP API | JSON-RPC DTOs / REST, aria2, MCP adapters | [`native/protocol/`](native/protocol), [`native/api/`](native/api) |
-| Download engine | Rust + Tokio, no UI or FFI dependencies | [`native/engine/`](native/engine) |
-| Mobile UI / bridge | Kotlin + Jetpack Compose / SwiftUI + UniFFI | [`mobile/Android/`](mobile/Android), [`mobile/FluxDown/`](mobile/FluxDown), [`native/mobile/`](native/mobile) |
-| Web management UI | React + TypeScript + Vite | [`web/`](web) |
-| CLI | HTTP client or embedded engine | [`native/cli/`](native/cli) |
-| Browser integration | WXT + TypeScript, Native Messaging, userscript | [`fluxDown/`](fluxDown), [`native/nmh/`](native/nmh), [`userscript/`](userscript) |
-| Website | Astro + React | [`website-v2/`](website-v2) |
+| 桌面 UI | Rust + GPUI；應用程式組裝與功能 crate | [`crates/`](crates)、[`crates/app/`](crates/app) |
+| agent / daemon | UI 閘道與無頭宿主 / 下載核心 | [`native/agent/`](native/agent)、[`native/daemon/`](native/daemon) |
+| 共用協定 / HTTP API | JSON-RPC DTO / REST、aria2、MCP 轉接層 | [`native/protocol/`](native/protocol)、[`native/api/`](native/api) |
+| 下載引擎 | Rust + Tokio，無 UI 或 FFI 依賴 | [`native/engine/`](native/engine) |
+| 行動端 UI / 橋接 | Kotlin + Jetpack Compose / SwiftUI + UniFFI | [`mobile/Android/`](mobile/Android)、[`mobile/FluxDown/`](mobile/FluxDown)、[`native/mobile/`](native/mobile) |
+| Web 管理介面 | React + TypeScript + Vite | [`web/`](web) |
+| CLI | HTTP 用戶端或內嵌引擎 | [`native/cli/`](native/cli) |
+| 瀏覽器整合 | WXT + TypeScript、Native Messaging、使用者腳本 | [`fluxDown/`](fluxDown)、[`native/nmh/`](native/nmh)、[`userscript/`](userscript) |
+| 官網 | Astro + React | [`website-v2/`](website-v2) |
 
-## Building from Source
+## 從原始碼建置
 
-Start with the [Rust toolchain](https://www.rust-lang.org/tools/install) and your platform's native build tools (MSVC on Windows, Xcode command-line tools on macOS). Linux desktop builds also need graphics, audio and tray development libraries; the maintained Ubuntu package list is in [CI](.github/workflows/ci.yml). [Bun](https://bun.sh) is needed for the Web UI. Android uses Android Studio's JBR, Android SDK/NDK and `cargo-ndk`; iOS uses Xcode.
+請先安裝 [Rust 工具鏈](https://www.rust-lang.org/tools/install) 與各平台的原生建置工具（Windows 使用 MSVC，macOS 使用 Xcode 命令列工具）。Linux 桌面端建置另需圖形、音訊與系統列開發函式庫，維護中的 Ubuntu 套件清單請見 [CI 設定](.github/workflows/ci.yml)。Web UI 需要 [Bun](https://bun.sh)；Android 使用 Android Studio 內建 JBR、Android SDK/NDK 與 `cargo-ndk`；iOS 使用 Xcode。
 
 ```shell
-# Clone the development branch (main = active development, stable = stable releases)
+# 複製開發分支（main = 日常開發，stable = 穩定版本）
 git clone -b main https://github.com/zerx-lab/FluxDown.git
 cd FluxDown
 ```
 
-### Desktop (GPUI)
+### 桌面端（GPUI）
 
 ```shell
-# Build desktop UI, agent, daemon and browser relay, then launch
+# 建置桌面 UI、agent、daemon 與瀏覽器中繼並啟動
 cargo desktop-dev
 
-# Build only (also stages a signed development .app on macOS)
+# 僅建置（macOS 亦會組裝並簽署開發用 .app）
 cargo desktop-dev --build-only
 ```
 
-The launcher reuses an existing desktop/service instance rather than forcibly restarting it. Quit the UI and stop its services before testing changes to running code.
+啟動器會複用已執行的桌面或服務執行個體，不會強制重新啟動。驗證執行中程式碼的修改前，請先退出 UI 並停止對應服務。
 
-### Headless server & Web UI
+### 無頭伺服器與 Web UI
 
 ```shell
-# Build the Web UI BEFORE building the agent
+# 必須先建置 Web UI，再建置 agent
 cd web
 bun install --frozen-lockfile
 bun run build
@@ -250,9 +250,9 @@ cargo build -p fluxdown_daemon
 cargo run -p fluxdown_agent --features web-ui -- --server
 ```
 
-The `web-ui` feature embeds `web/dist` into the agent binary at compile time. After changing the frontend, rebuild the Web UI and then the agent. `FLUXDOWN_WEBROOT` optionally serves a directory from disk instead.
+`web-ui` feature 會在編譯期將 `web/dist` 內嵌至 agent 執行檔。修改前端後須重新建置 Web UI，再重新編譯 agent；亦可透過 `FLUXDOWN_WEBROOT` 改為提供磁碟上的目錄。
 
-For frontend development, run `cd web && bun run dev` in a second terminal while the server is running: Vite listens on port 5173 and proxies backend requests to port 17800.
+前端開發時，請保持伺服器運作，於另一終端機執行 `cd web && bun run dev`：Vite 會監聽 5173 連接埠，並將後端請求代理至 17800。
 
 ### CLI
 
@@ -261,55 +261,55 @@ cargo build -p fluxdown_cli
 cargo run -p fluxdown_cli -- ping
 ```
 
-### Native mobile
+### 原生行動端
 
-Android lives in `mobile/Android`; iOS lives in `mobile/FluxDown`. Both use the shared Rust core in `native/mobile` and shared translations in `assets/i18n`.
+Android 專案位於 `mobile/Android`，iOS 專案位於 `mobile/FluxDown`；兩者共用 `native/mobile` 的 Rust 核心與 `assets/i18n` 共享翻譯。
 
 ```shell
-# Android: use Android Studio's JBR as JAVA_HOME
+# Android：將 JAVA_HOME 指向 Android Studio 內建 JBR
 (cd mobile/Android && ./gradlew :core:testDebugUnitTest :bridge:testDebugUnitTest :app:assembleDebug)
-# iOS: from repository root
+# iOS：從儲存庫根目錄執行
 mobile/FluxDown/scripts/build-core.sh
 (cd mobile/FluxDown && xcodebuild build -project FluxDown.xcodeproj -scheme FluxDown -destination 'generic/platform=iOS Simulator')
 ```
 
-Official Android releases use the native project's `ANDROID_NATIVE_*` signing credentials. **They cannot be installed over the old Flutter APK**; back up needed data before uninstalling the old app. The retired Flutter SDK, Rinf and hub are no longer build prerequisites. Shared assets, legacy desktop data/theme upgrade compatibility and the website's legacy theme editor remain supported.
+Android 正式發布採用原生專案的 `ANDROID_NATIVE_*` 簽署憑證，**無法覆蓋安裝舊版 Flutter APK**；移除舊應用程式前請先備份必要資料。已退役的 Flutter SDK、Rinf 與 hub 不再是建置相依項目。共享 assets、PC/Web 既有舊資料與主題升級相容性，以及官網舊主題編輯器均持續保留。
 
 <details>
-<summary><b>Running tests</b></summary>
+<summary><b>執行測試</b></summary>
 
 ```shell
-cargo test -p fluxdown_engine        # Engine tests
-cargo test -p fluxdown_api           # HTTP / aria2 / MCP contracts
-cargo test -p fluxdown_agent         # Gateway / server
+cargo test -p fluxdown_engine        # 引擎測試
+cargo test -p fluxdown_api           # HTTP / aria2 / MCP 契約
+cargo test -p fluxdown_agent         # 閘道 / 伺服器
 cargo test -p fluxdown_cli           # CLI
 cd web && bun test && cd ..          # Web UI
-cargo test -p fluxdown_mobile        # Shared native mobile core
+cargo test -p fluxdown_mobile        # 原生行動端共享核心
 ```
 
 </details>
 
-## Contributing & Community
+## 參與貢獻與社群
 
-- **Bug reports / feature requests** — [GitHub Issues](https://github.com/zerx-lab/FluxDown/issues) or the [website feedback page](https://fluxdown.com/feedback)
-- **QQ Group** — [832143651](https://fluxdown.com/qq-group)
+- **Bug 回報 / 功能建議** —— [GitHub Issues](https://github.com/zerx-lab/FluxDown/issues) 或[官網意見回饋頁](https://fluxdown.com/feedback)
+- **QQ 群** —— [832143651](https://fluxdown.com/qq-group)
 
-Pull requests are welcome! Branch off `main` and target `main` — it is the development branch, while `stable` only tracks stable releases (maintainers advance it from `main`). Before submitting, please make sure:
+歡迎提交 Pull Request！請從 `main` 建立分支並將 PR 指向 `main` —— `main` 為開發分支，`stable` 僅追蹤穩定版本（由維護者自 `main` 合併推進）。提交前請確保通過以下檢查：
 
 ```shell
 cargo fmt --check
 cargo clippy --workspace --all-targets -- -D warnings
 ```
 
-See [CONTRIBUTING.md](CONTRIBUTING.md) for the full workflow.
+完整流程請參閱 [CONTRIBUTING.md](CONTRIBUTING.md)。
 
-## License
+## 授權條款
 
-Distributed under the [GNU Affero General Public License v3.0](LICENSE).
+本專案採用 [GNU Affero General Public License v3.0](LICENSE) 授權發布。
 
 <div align="center">
 
-**If FluxDown saves you time, consider giving it a Star — it helps more people discover the project.**
+**如果 FluxDown 為你節省了時間，歡迎點顆 Star —— 讓更多人發現這個專案。**
 
 Made by [zerx-lab](https://github.com/zerx-lab)
 
