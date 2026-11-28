@@ -11,10 +11,10 @@
 [![Latest Release](https://img.shields.io/github/v/release/zerx-lab/FluxDown?style=flat-square&color=06b6d4&label=release)](https://github.com/zerx-lab/FluxDown/releases/latest)
 [![Downloads](https://img.shields.io/github/downloads/zerx-lab/FluxDown/total?style=flat-square&color=22c55e)](https://github.com/zerx-lab/FluxDown/releases)
 [![License: AGPL-3.0](https://img.shields.io/badge/license-AGPL--3.0-blue?style=flat-square)](LICENSE)
-[![Platform](https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux%20%7C%20NAS%20%7C%20Android-8b5cf6?style=flat-square)](#安装)
+[![Platform](https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux%20%7C%20NAS%20%7C%20Android%20%7C%20iOS-8b5cf6?style=flat-square)](#安装)
 [![Rust](https://img.shields.io/badge/engine-Rust-f74c00?style=flat-square&logo=rust)](native/engine)
 [![GPUI](https://img.shields.io/badge/desktop-GPUI-f74c00?style=flat-square&logo=rust)](crates/app)
-[![Android](https://img.shields.io/badge/mobile-Kotlin%20%2B%20Swift-02569B?style=flat-square)](mobile)
+[![Mobile](https://img.shields.io/badge/mobile-Kotlin%20%2B%20Swift-02569B?style=flat-square)](mobile)
 [![MCP Server](https://glama.ai/mcp/servers/zerx-lab/FluxDown/badges/score.svg)](https://glama.ai/mcp/servers/zerx-lab/FluxDown)
 
 [![Awesome Rust](https://img.shields.io/badge/Awesome-Rust-orange?logo=rust&style=flat-square)](https://github.com/rust-unofficial/awesome-rust#utilities)
@@ -33,6 +33,14 @@
 </div>
 
 ---
+
+> [!IMPORTANT]
+> **关于本 Fork（`ZLO-25/FluxDown`）**
+> 本仓库为上游 [zerx-lab/FluxDown](https://github.com/zerx-lab/FluxDown) 的安全与隐私加固分支，仅同步上游**稳定版 tag**（当前同步至 `v0.6.8`），不追踪开发中的预览代码。
+> - **安装指南**：[**FORK-INSTALL.md**](FORK-INSTALL.md) —— 在新 Windows 电脑上从 GitHub Actions 编译、下载、SHA-256／VirusTotal 校验到设置与自编译 Chrome 扩展的完整步骤
+> - **差异与维护**：[**FORK.md**](FORK.md) —— 本 fork 的安全加固清单（匿名统计默认关闭、aria2 无 token 拒绝 `dir`、Windows 更新包 Authenticode 校验、可覆盖更新站点、`dash-mpd` 升级）、已知依赖通报与上游同步步骤
+> - **附加工具**：[**`fork-tools/轉成MP3.bat`**](fork-tools/轉成MP3.bat) —— 将视频音轨另存为 MP3 的独立批处理脚本（支持拖放或文件夹批量转换）
+> - **使用注意**：**请勿在 App 内点击「更新」**（并保持关闭「静默自动更新」），否则会安装官方版覆盖本 fork；Chrome 扩展请加载本仓库自编译版本，**切勿同时安装在线商店版**。
 
 ## 亮点
 
@@ -59,7 +67,7 @@
 | **远程设备** | 可选的 FluxCloud 账户、设置同步与远程任务管理，以及局域网设备配对和直连 |
 | **API 与 CLI** | REST/OpenAPI、aria2 兼容 JSON-RPC、含 12 个工具的 MCP，以及用于脚本或独立下载的 CLI |
 
-**隐私说明：** 本地下载不需要 FluxCloud 账号，云功能按需使用。匿名安装和每日活跃统计受 `analytics_enabled` 设置控制，可关闭，不采集下载或任务信息；本项目并非零遥测应用。
+**隐私说明：** 本地下载不需要 FluxCloud 账号，云功能按需使用。在本 fork 中，匿名安装与每日活跃统计（`analytics_enabled`）在全平台与数据库均**默认关闭（opt-in）**，未手动开启前不会生成标识或对外上报（且本仓库 `Fork Windows build` 产物未内置统计密钥，即使开启也不会发送）；该统计本身也不采集任何下载或任务信息。BitTorrent 防吸血违规证据上报同样**默认关闭**，需登录账号并在界面显式同意后才会启用（私有种子绝不上报，且不含文件名、路径或种子名称）。
 
 ## FluxDown vs. IDM
 
@@ -67,7 +75,7 @@
 |---|:---:|:---:|
 | 价格 | **免费开源** | $24.95 + 续费 |
 | 开源 | 是（AGPL-3.0） | 否 |
-| 平台 | Windows / macOS / Linux / NAS / Android | 仅 Windows |
+| 平台 | Windows / macOS / Linux / NAS / Android / iOS | 仅 Windows |
 | BitTorrent 与磁力链 | 支持 | 不支持 |
 | eD2K / eMule 链接 | 支持 | 不支持 |
 | HLS / DASH 流媒体 | 支持 | 部分支持 |
@@ -77,7 +85,9 @@
 
 ## 安装
 
-从 [**GitHub Releases**](https://github.com/zerx-lab/FluxDown/releases/latest) 或 [**fluxdown.com**](https://fluxdown.com/#download) 获取最新版本：
+> **本 Fork 安装方式**：本仓库不发布 GitHub Release。若需安装含安全加固的 Windows 便携版与自编译 Chrome 扩展，请通过本仓库 Actions 的 **Fork Windows build** 构建并下载 Artifact，完整校验与配置步骤见 [**FORK-INSTALL.md**](FORK-INSTALL.md)（安装后请勿点击 App 内的「更新」，以免被官方版覆盖）。
+
+以下为上游官方版的发布渠道（[**GitHub Releases**](https://github.com/zerx-lab/FluxDown/releases/latest) 或 [**fluxdown.com**](https://fluxdown.com/#download)）：
 
 | 平台 | 安装包 |
 |---|---|
@@ -85,11 +95,14 @@
 | **macOS**（Intel / Apple Silicon） | `.dmg` · 便携版 `.tar.gz` |
 | **Linux**（x64） | `.AppImage` · `.deb` · Arch `.pkg.tar.zst` · 便携版 `.tar.gz` |
 | **Android**（arm64-v8a / armeabi-v7a / x86_64） | 分架构 `.apk` · 通用 `.apk` |
-| **NAS / 服务器**（headless，x64 / ARM64） | [Docker](https://ghcr.io/zerx-lab/fluxdown-server) · 群晖 DSM 6/7 `.spk` · QNAP `.qpkg` · OpenWrt `.apk`（25.12 起）/ `.ipk` · Unraid CA 模板 · CasaOS / ZimaOS 应用商店 |
+| **iOS**（arm64） | TestFlight 公测版（商店版，不含 BT/eD2K/插件） · 侧载完整版未签名 `.ipa`（AltStore / SideStore / Sideloadly） |
+| **NAS / 服务器**（headless，x64 / ARM64） | [Docker](https://ghcr.io/zerx-lab/fluxdown-server) · 群晖 DSM 6/7 `.spk` · QNAP `.qpkg` · 飞牛 fnOS `.fpk` · OpenWrt `.apk`（25.12 起）/ `.ipk` · Unraid CA 模板 · CasaOS / ZimaOS 应用商店 |
 
 ### 浏览器扩展
 
-安装扩展后，FluxDown 会自动接管浏览器下载：
+> **本 Fork 用户注意**：请优先按照 [**FORK-INSTALL.md**](FORK-INSTALL.md) 下载本仓库 `Fork Windows build` 产出的 `FluxDown-fork-chrome-extension`，通过开发者模式加载已解压的扩展程序（代码固定于本仓库版本、不会自动更新），**请勿同时安装下方在线商店版**（两者 ID 相同，会互相覆盖）。
+
+安装扩展后，FluxDown 会自动接管浏览器下载（以下为上游官方商店链接）：
 
 [<img src="https://img.shields.io/badge/Chrome-Web%20Store-4285F4?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Chrome Web Store" />](https://chromewebstore.google.com/detail/fluxdown/meleenglfggcmcajknpeeeiobnpfmahc)
 [<img src="https://img.shields.io/badge/Edge-Add--ons-0078D4?style=for-the-badge&logo=microsoftedge&logoColor=white" alt="Edge Add-ons" />](https://microsoftedge.microsoft.com/addons/detail/fluxdown/nglkkjbogjghekbhhcnccnpfedjbdhhd)
@@ -138,7 +151,7 @@ fluxdown add --local "https://example.com/file.zip"
 | MCP | `/mcp` | AI 智能体工具 |
 | 官方 UI 协议 | `/rpc`（WebSocket） | GPUI/Web 网关，与 aria2 API 不同 |
 
-桌面端默认监听 `127.0.0.1:17800`，管理 API 与 MCP 需手动开启；server 模式默认启用两者，并要求访问密钥。REST 契约见 [OpenAPI 规范](website-v2/public/openapi.json)。
+桌面端默认监听 `127.0.0.1:17800`，管理 API 与 MCP 需手动开启；server 模式默认启用两者，并要求访问密钥。**本 fork 安全加固**：未配置访问密钥（token）时，`aria2.addUri` 与 `aria2.addTorrent` 会拒绝携带 `dir` 的请求，防止本机未授权调用方将文件写入任意目录。REST 契约见 [OpenAPI 规范](website-v2/public/openapi.json)。
 
 ## MCP 服务器（Model Context Protocol）
 
@@ -220,8 +233,8 @@ flowchart TD
 首先安装 [Rust 工具链](https://www.rust-lang.org/tools/install) 与平台原生构建工具（Windows 使用 MSVC，macOS 使用 Xcode 命令行工具）。Linux 桌面构建还需要图形、音频与托盘开发库，维护中的 Ubuntu 依赖列表见 [CI 配置](.github/workflows/ci.yml)。Web UI 需要 [Bun](https://bun.sh)；Android 使用 Android Studio 的 JBR、Android SDK/NDK 与 `cargo-ndk`，iOS 使用 Xcode。
 
 ```shell
-# 克隆开发分支（main = 日常开发，stable = 稳定版本）
-git clone -b main https://github.com/zerx-lab/FluxDown.git
+# 克隆本 fork（main 追踪上游稳定版 tag 并包含安全加固；无需本机开发工具的云端构建方式见 FORK-INSTALL.md）
+git clone -b main https://github.com/ZLO-25/FluxDown.git
 cd FluxDown
 ```
 
@@ -291,17 +304,17 @@ cargo test -p fluxdown_mobile        # 原生移动端共享核心
 
 ## 参与贡献与社区
 
-- **Bug 反馈 / 功能建议** —— [GitHub Issues](https://github.com/zerx-lab/FluxDown/issues) 或[官网反馈页](https://fluxdown.com/feedback)
-- **QQ 群** —— [832143651](https://fluxdown.com/qq-group)
+- **上游问题反馈 / 功能建议** —— [GitHub Issues](https://github.com/zerx-lab/FluxDown/issues) 或[官网反馈页](https://fluxdown.com/feedback)
+- **上游 QQ 群** —— [832143651](https://fluxdown.com/qq-group)
 
-欢迎提交 Pull Request！请从 `main` 拉分支并把 PR 提到 `main` —— `main` 是开发分支，`stable` 只承载稳定版本（由维护者从 `main` 合并前进）。提交前请确保通过：
+**本 Fork 分支与维护说明**：本仓库（`ZLO-25/FluxDown`）仅维护 `main` 分支，并只从上游稳定版 tag（如 `v0.6.8`）同步更新，同步步骤见 [FORK.md](FORK.md)（切勿推送 `v*` tag，以免触发发版工作流）。若要向上游 `zerx-lab/FluxDown` 贡献功能，请从上游 `main` 拉分支并将 PR 提交到 `main`（上游的 `stable` 只由维护者从 `main` 合并前进）。提交代码前请确保通过：
 
 ```shell
 cargo fmt --check
 cargo clippy --workspace --all-targets -- -D warnings
 ```
 
-完整流程见 [CONTRIBUTING.md](CONTRIBUTING.md)。
+上游完整流程见 [CONTRIBUTING.md](CONTRIBUTING.md)。
 
 ## 许可证
 
@@ -311,6 +324,6 @@ cargo clippy --workspace --all-targets -- -D warnings
 
 **如果 FluxDown 帮你省下了时间，欢迎点个 Star —— 让更多人发现这个项目。**
 
-Made by [zerx-lab](https://github.com/zerx-lab)
+Upstream by [zerx-lab](https://github.com/zerx-lab) · Fork maintained at [ZLO-25/FluxDown](https://github.com/ZLO-25/FluxDown)
 
 </div>

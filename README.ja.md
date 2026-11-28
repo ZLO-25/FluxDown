@@ -11,10 +11,10 @@
 [![Latest Release](https://img.shields.io/github/v/release/zerx-lab/FluxDown?style=flat-square&color=06b6d4&label=release)](https://github.com/zerx-lab/FluxDown/releases/latest)
 [![Downloads](https://img.shields.io/github/downloads/zerx-lab/FluxDown/total?style=flat-square&color=22c55e)](https://github.com/zerx-lab/FluxDown/releases)
 [![License: AGPL-3.0](https://img.shields.io/badge/license-AGPL--3.0-blue?style=flat-square)](LICENSE)
-[![Platform](https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux%20%7C%20NAS%20%7C%20Android-8b5cf6?style=flat-square)](#インストール)
+[![Platform](https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux%20%7C%20NAS%20%7C%20Android%20%7C%20iOS-8b5cf6?style=flat-square)](#インストール)
 [![Rust](https://img.shields.io/badge/engine-Rust-f74c00?style=flat-square&logo=rust)](native/engine)
 [![GPUI](https://img.shields.io/badge/desktop-GPUI-f74c00?style=flat-square&logo=rust)](crates/app)
-[![Android](https://img.shields.io/badge/mobile-Kotlin%20%2B%20Swift-02569B?style=flat-square)](mobile)
+[![Mobile](https://img.shields.io/badge/mobile-Kotlin%20%2B%20Swift-02569B?style=flat-square)](mobile)
 [![MCP Server](https://glama.ai/mcp/servers/zerx-lab/FluxDown/badges/score.svg)](https://glama.ai/mcp/servers/zerx-lab/FluxDown)
 
 [![Awesome Rust](https://img.shields.io/badge/Awesome-Rust-orange?logo=rust&style=flat-square)](https://github.com/rust-unofficial/awesome-rust#utilities)
@@ -33,6 +33,14 @@
 </div>
 
 ---
+
+> [!IMPORTANT]
+> **このフォークについて（`ZLO-25/FluxDown`）**
+> このリポジトリは、上流 [zerx-lab/FluxDown](https://github.com/zerx-lab/FluxDown) にセキュリティとプライバシーの強化を加えたフォークです。開発中のプレビュー版ではなく、上流の**安定版タグ**のみを追跡しています（現在は `v0.6.8` に同期済み）。
+> - **インストールガイド**：[**FORK-INSTALL.md**](FORK-INSTALL.md)（繁体字中国語）— GitHub Actions でのビルド、SHA-256 / VirusTotal による検証、Windows ポータブル版と独自ビルドの Chrome 拡張機能のセットアップ手順
+> - **差分とメンテナンス**：[**FORK.md**](FORK.md)（繁体字中国語）— 本フォークの強化項目一覧（匿名統計のデフォルト無効化、トークン未設定時の aria2 `dir` 拒否、Windows インストーラーの Authenticode 検証、更新元 URL の上書き対応、`dash-mpd` 0.20 への更新）、既知の依存パッケージ勧告、上流との同期手順
+> - **付属ツール**：[**`fork-tools/轉成MP3.bat`**](fork-tools/轉成MP3.bat) — 動画から音声トラックを MP3 として抽出する Windows 用バッチスクリプト（ドラッグ＆ドロップまたはフォルダ一括変換に対応）
+> - **利用上の注意**：**アプリ内の「更新」は押さないでください**（サイレント自動更新もオフのままにしてください。公式ビルドで上書きされます）。Chrome 拡張機能は本リポジトリの Actions で生成したものを使用し、**ストア版を同時にインストールしないでください**。
 
 ## ハイライト
 
@@ -59,7 +67,7 @@
 | **リモートのデバイス** | オプションの FluxCloud のアカウント、設定の同期とリモートでのタスク管理、LAN でのデバイスのペアリングと直接の接続 |
 | **API と CLI** | REST/OpenAPI、aria2 互換の JSON-RPC、12 のツールを備えた MCP、スクリプトや単独のダウンロードのための CLI |
 
-**プライバシー：** ローカルのダウンロードに FluxCloud のアカウントは必要ありません。クラウドの機能はオプションです。匿名のインストール数と日次アクティブの統計は `analytics_enabled` で制御され、無効にできます。ダウンロードやタスクの情報は収集しません。テレメトリーがまったくないアプリケーションではありません。
+**プライバシー：** ローカルのダウンロードに FluxCloud のアカウントは必要なく、クラウドの機能はオプションです。本フォークでは、匿名のインストール数と日次アクティブの統計（`analytics_enabled`）はすべてのクライアントとデータベースで**デフォルトで無効（オプトイン）**になっており、明示的に有効化しない限り識別子の生成や外部送信は行われません（また、本リポジトリの `Fork Windows build` バイナリには統計用の App Key が含まれていません）。有効化した場合でもダウンロードやタスクの情報は収集されません。BitTorrent のリーチ対策における違反ピア証拠の送信も同様に**デフォルトで無効**であり、ログインしたうえで UI から明示的に同意した場合にのみ動作します（プライベートトレントは対象外で、ファイル名・パス・トレント名は含まれません）。
 
 ## FluxDown と IDM の比較
 
@@ -67,7 +75,7 @@
 |---|:---:|:---:|
 | 価格 | **無料でオープンソース** | $24.95 + 更新料 |
 | オープンソース | はい（AGPL-3.0） | いいえ |
-| プラットフォーム | Windows / macOS / Linux / NAS / Android | Windows のみ |
+| プラットフォーム | Windows / macOS / Linux / NAS / Android / iOS | Windows のみ |
 | BitTorrent とマグネット | はい | いいえ |
 | eD2K / eMule のリンク | はい | いいえ |
 | HLS / DASH のストリーミング | はい | 一部 |
@@ -77,7 +85,9 @@
 
 ## インストール
 
-最新のビルドを [**GitHub Releases**](https://github.com/zerx-lab/FluxDown/releases/latest) または [**fluxdown.com**](https://fluxdown.com/#download) から入手してください：
+> **本フォークのインストール方法**：本リポジトリでは GitHub Releases を公開していません。セキュリティ強化済みの Windows ポータブル版と独自ビルドの Chrome 拡張機能を導入する場合は、本リポジトリの Actions から **Fork Windows build** の Artifact を取得し、[**FORK-INSTALL.md**](FORK-INSTALL.md) の手順に従ってください（インストール後にアプリ内の「更新」を実行すると公式版で上書きされるためご注意ください）。
+
+以下は上流公式版の配布チャネルです（[**GitHub Releases**](https://github.com/zerx-lab/FluxDown/releases/latest) または [**fluxdown.com**](https://fluxdown.com/#download)）：
 
 | プラットフォーム | パッケージ |
 |---|---|
@@ -85,11 +95,14 @@
 | **macOS**（Intel / Apple Silicon） | `.dmg` · ポータブル版 `.tar.gz` |
 | **Linux**（x64） | `.AppImage` · `.deb` · Arch `.pkg.tar.zst` · ポータブル版 `.tar.gz` |
 | **Android**（arm64-v8a / armeabi-v7a / x86_64） | ABI ごとの `.apk` · ユニバーサル `.apk` |
-| **NAS / サーバー**（ヘッドレス、x64 / ARM64） | [Docker](https://ghcr.io/zerx-lab/fluxdown-server) · Synology DSM 6/7 `.spk` · QNAP `.qpkg` · OpenWrt `.apk`（25.12 以降）/ `.ipk` · Unraid CA のテンプレート · CasaOS / ZimaOS のアプリストア |
+| **iOS**（arm64） | TestFlight ベータ版（ストア版、BT/eD2K/プラグインなし） · サイドロード用未署名フル `.ipa`（AltStore / SideStore / Sideloadly） |
+| **NAS / サーバー**（ヘッドレス、x64 / ARM64） | [Docker](https://ghcr.io/zerx-lab/fluxdown-server) · Synology DSM 6/7 `.spk` · QNAP `.qpkg` · fnOS `.fpk` · OpenWrt `.apk`（25.12 以降）/ `.ipk` · Unraid CA のテンプレート · CasaOS / ZimaOS のアプリストア |
 
 ### ブラウザの拡張機能
 
-拡張機能をインストールすると、FluxDown がブラウザのダウンロードを自動的に引き継ぎます：
+> **本フォーク利用時の注意**：[**FORK-INSTALL.md**](FORK-INSTALL.md) に従い、本リポジトリの `Fork Windows build` で生成された `FluxDown-fork-chrome-extension` をデベロッパーモードの「パッケージ化されていない拡張機能を読み込む」から導入してください（コードが本リポジトリのバージョンに固定され、自動更新されません）。同じ拡張機能 ID を共有しているため、**以下のストア版と同時にインストールしないでください**。
+
+拡張機能をインストールすると、FluxDown がブラウザのダウンロードを自動的に引き継ぎます（以下は上流公式のストアリンクです）：
 
 [<img src="https://img.shields.io/badge/Chrome-Web%20Store-4285F4?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Chrome Web Store" />](https://chromewebstore.google.com/detail/fluxdown/meleenglfggcmcajknpeeeiobnpfmahc)
 [<img src="https://img.shields.io/badge/Edge-Add--ons-0078D4?style=for-the-badge&logo=microsoftedge&logoColor=white" alt="Edge Add-ons" />](https://microsoftedge.microsoft.com/addons/detail/fluxdown/nglkkjbogjghekbhhcnccnpfedjbdhhd)
@@ -138,7 +151,7 @@ fluxdown add --local "https://example.com/file.zip"
 | MCP | `/mcp` | AI エージェントのためのツール |
 | 公式の UI のプロトコル | `/rpc`（WebSocket） | GPUI/Web のゲートウェイ。aria2 の API とは別のものです |
 
-デスクトップのデフォルトは `127.0.0.1:17800` で、管理 API と MCP は有効にするまで無効になっています。サーバーモードではどちらもデフォルトで有効で、アクセスキーが必要です。REST の契約については [OpenAPI の仕様](website-v2/public/openapi.json)をご覧ください。
+デスクトップのデフォルトは `127.0.0.1:17800` で、管理 API と MCP は有効にするまで無効になっています。サーバーモードではどちらもデフォルトで有効で、アクセスキーが必要です。**本フォークのセキュリティ強化**：アクセスキー（RPC トークン）が未設定の場合、認証されていないローカルの呼び出し元が任意のディレクトリへ書き込むのを防ぐため、`aria2.addUri` と `aria2.addTorrent` は `dir` オプション付きのリクエストを拒否します。REST の契約については [OpenAPI の仕様](website-v2/public/openapi.json)をご覧ください。
 
 ## MCP サーバー（Model Context Protocol）
 
@@ -220,8 +233,8 @@ flowchart TD
 まず、[Rust のツールチェーン](https://www.rust-lang.org/tools/install)と、お使いのプラットフォームのネイティブのビルドツール（Windows では MSVC、macOS では Xcode のコマンドラインツール）を用意してください。Linux のデスクトップのビルドには、グラフィックス、オーディオ、トレイの開発用ライブラリも必要です。メンテナンスされている Ubuntu のパッケージの一覧は [CI](.github/workflows/ci.yml) にあります。Web UI には [Bun](https://bun.sh) が必要です。Android では Android Studio の JBR、Android SDK/NDK、`cargo-ndk` を使い、iOS では Xcode を使います。
 
 ```shell
-# Clone the development branch (main = active development, stable = stable releases)
-git clone -b main https://github.com/zerx-lab/FluxDown.git
+# Clone this fork (main tracks upstream stable tags + fork hardening; see FORK-INSTALL.md for cloud builds via GitHub Actions)
+git clone -b main https://github.com/ZLO-25/FluxDown.git
 cd FluxDown
 ```
 
@@ -291,17 +304,17 @@ cargo test -p fluxdown_mobile        # Shared native mobile core
 
 ## コントリビュートとコミュニティ
 
-- **バグの報告 / 機能のリクエスト** — [GitHub Issues](https://github.com/zerx-lab/FluxDown/issues) または [Web サイトのフィードバックのページ](https://fluxdown.com/feedback)
-- **QQ グループ** — [832143651](https://fluxdown.com/qq-group)
+- **上流へのバグ報告 / 機能リクエスト** — [GitHub Issues](https://github.com/zerx-lab/FluxDown/issues) または [Web サイトのフィードバックのページ](https://fluxdown.com/feedback)
+- **上流の QQ グループ** — [832143651](https://fluxdown.com/qq-group)
 
-プルリクエストを歓迎します！`main` からブランチを作り、`main` を対象にしてください。`main` は開発用のブランチで、`stable` は安定版のリリースだけを追跡します（メンテナーが `main` から進めます）。提出する前に、次を確認してください：
+**本フォークのブランチとメンテナンス方針**：本リポジトリ（`ZLO-25/FluxDown`）では `main` ブランチのみを管理し、上流の安定版タグ（`v0.6.8` など）からのみ同期します。同期手順は [FORK.md](FORK.md) をご覧ください（リリースワークフローが起動するため、本リポジトリには `v*` タグを push しないでください）。上流の `zerx-lab/FluxDown` に機能をコントリビュートする場合は、上流の `main` からブランチを作成して `main` 宛てに PR を送ってください（上流の `stable` は安定版リリース専用です）。提出前に次を確認してください：
 
 ```shell
 cargo fmt --check
 cargo clippy --workspace --all-targets -- -D warnings
 ```
 
-ワークフロー全体については [CONTRIBUTING.md](CONTRIBUTING.md) をご覧ください。
+上流のワークフロー全体については [CONTRIBUTING.md](CONTRIBUTING.md) をご覧ください。
 
 ## ライセンス
 
@@ -311,6 +324,6 @@ cargo clippy --workspace --all-targets -- -D warnings
 
 **FluxDown で時間を節約できたら、Star を付けていただけると嬉しいです。より多くの人がこのプロジェクトを見つけられるようになります。**
 
-[zerx-lab](https://github.com/zerx-lab) が作りました
+Upstream by [zerx-lab](https://github.com/zerx-lab) · Fork maintained at [ZLO-25/FluxDown](https://github.com/ZLO-25/FluxDown)
 
 </div>
