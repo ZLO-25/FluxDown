@@ -11,10 +11,10 @@
 [![Latest Release](https://img.shields.io/github/v/release/zerx-lab/FluxDown?style=flat-square&color=06b6d4&label=release)](https://github.com/zerx-lab/FluxDown/releases/latest)
 [![Downloads](https://img.shields.io/github/downloads/zerx-lab/FluxDown/total?style=flat-square&color=22c55e)](https://github.com/zerx-lab/FluxDown/releases)
 [![License: AGPL-3.0](https://img.shields.io/badge/license-AGPL--3.0-blue?style=flat-square)](LICENSE)
-[![Platform](https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux%20%7C%20NAS%20%7C%20Android-8b5cf6?style=flat-square)](#安裝)
+[![Platform](https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux%20%7C%20NAS%20%7C%20Android%20%7C%20iOS-8b5cf6?style=flat-square)](#安裝)
 [![Rust](https://img.shields.io/badge/engine-Rust-f74c00?style=flat-square&logo=rust)](native/engine)
 [![GPUI](https://img.shields.io/badge/desktop-GPUI-f74c00?style=flat-square&logo=rust)](crates/app)
-[![Android](https://img.shields.io/badge/mobile-Kotlin%20%2B%20Swift-02569B?style=flat-square)](mobile)
+[![Mobile](https://img.shields.io/badge/mobile-Kotlin%20%2B%20Swift-02569B?style=flat-square)](mobile)
 [![MCP Server](https://glama.ai/mcp/servers/zerx-lab/FluxDown/badges/score.svg)](https://glama.ai/mcp/servers/zerx-lab/FluxDown)
 
 [![Awesome Rust](https://img.shields.io/badge/Awesome-Rust-orange?logo=rust&style=flat-square)](https://github.com/rust-unofficial/awesome-rust#utilities)
@@ -33,6 +33,14 @@
 </div>
 
 ---
+
+> [!IMPORTANT]
+> **關於本 Fork（`ZLO-25/FluxDown`）**
+> 本 repo 為上游 [zerx-lab/FluxDown](https://github.com/zerx-lab/FluxDown) 的安全與隱私加固分支，僅同步上游**穩定版 tag**（目前同步至 `v0.6.8`），不追開發中的預覽程式碼。
+> - **安裝指南**：[**FORK-INSTALL.md**](FORK-INSTALL.md) —— 在新 Windows 電腦上從 GitHub Actions 編譯、下載、SHA-256／VirusTotal 驗證到設定與自編 Chrome 擴充功能的完整步驟
+> - **差異與維護**：[**FORK.md**](FORK.md) —— 本 fork 的安全加固清單（匿名統計預設關閉、aria2 無 token 拒絕 `dir`、Windows 更新包 Authenticode 比對、可覆寫更新站點、`dash-mpd` 升級）、已知套件通報與上游同步方式
+> - **附加工具**：[**`fork-tools/轉成MP3.bat`**](fork-tools/轉成MP3.bat) —— 將影片音軌另存為 MP3 的獨立批次腳本（支援拖放或資料夾批次轉換）
+> - **使用注意**：**請勿在 App 內按「更新」**（並維持關閉「靜默自動更新」），否則會安裝官方版覆蓋本 fork；Chrome 擴充功能請載入本 repo 自編版，**勿同時安裝線上商店版**。
 
 ## 亮點
 
@@ -54,12 +62,12 @@
 | **佇列與速度控制** | 命名佇列、排程調度與 Token bucket 全域限速 |
 | **持久化與續傳** | 預設使用 SQLite（WAL 模式），伺服器部署可使用 PostgreSQL；可從已持久化的狀態恢復下載 |
 | **瀏覽器整合** | 下載攔截、串流媒體資源嗅探、Alt+Click 略過、右鍵傳送與連線診斷 |
-| **桌面與 Web 介面** | GPUI 桌面版與 React Web 管理介面，支援深淺主題、自訂主題、任務詳情與分段視覺化；桌面系統列圖示可在關閉介面後持續提供服務 |
+| **桌面與 Web 介面** | GPUI 桌面版與 React Web 管理介面，支援深淺主題、自訂主題、任務詳情與分段視覺化；桌面系統匣圖示可在關閉視窗後持續提供服務 |
 | **RSS 與自動化** | 訂閱篩選、無人值守下載、JavaScript 外掛、受管 FFmpeg/yt-dlp 元件與任務事件 Webhook |
 | **遠端裝置** | 選用的 FluxCloud 帳號、設定同步與遠端任務管理，以及區域網路裝置配對與直連 |
 | **API 與 CLI** | REST/OpenAPI、aria2 相容 JSON-RPC、內含 12 個工具的 MCP，以及適用於腳本或獨立下載的 CLI |
 
-**隱私說明：** 本機下載不需要 FluxCloud 帳號，雲端功能皆為選用。匿名安裝與每日活躍統計由 `analytics_enabled` 設定控制，可自由關閉，且不收集下載或任務資訊；本專案並非零遙測應用程式。
+**隱私說明：** 本機下載不需要 FluxCloud 帳號，雲端功能皆為選用。在本 fork 中，匿名安裝與每日活躍統計（`analytics_enabled`）於全平台與資料庫皆**預設關閉（opt-in）**，未手動開啟前不會產生識別碼或對外上報（且本 repo 的 `Fork Windows build` 產物未內建統計金鑰，即使開啟亦不會送出）；該統計本身亦不含任何下載或任務資訊。BitTorrent 防吸血違規證據回報同樣**預設關閉**，須登入帳號並於介面明確同意才會啟用（私有種子永不上報，亦不含檔名、路徑或種子名稱）。
 
 ## FluxDown vs. IDM
 
@@ -67,7 +75,7 @@
 |---|:---:|:---:|
 | 價格 | **免費開源** | $24.95 + 續約費用 |
 | 開源 | 是（AGPL-3.0） | 否 |
-| 平台 | Windows / macOS / Linux / NAS / Android | 僅限 Windows |
+| 平台 | Windows / macOS / Linux / NAS / Android / iOS | 僅限 Windows |
 | BitTorrent 與磁力連結 | 支援 | 不支援 |
 | eD2K / eMule 連結 | 支援 | 不支援 |
 | HLS / DASH 串流媒體 | 支援 | 部分支援 |
@@ -77,7 +85,9 @@
 
 ## 安裝
 
-從 [**GitHub Releases**](https://github.com/zerx-lab/FluxDown/releases/latest) 或 [**fluxdown.com**](https://fluxdown.com/#download) 取得最新版本：
+> **本 Fork 安裝方式**：本 repo 不發布 GitHub Release。若要安裝包含安全加固的 Windows 免安裝版與自編 Chrome 擴充功能，請透過本 repo Actions 的 **Fork Windows build** 產出並下載 Artifact，完整驗證與設定步驟請見 [**FORK-INSTALL.md**](FORK-INSTALL.md)（安裝後請勿點選 App 內的「更新」，以免被官方版覆蓋）。
+
+以下為上游官方版的發布管道（[**GitHub Releases**](https://github.com/zerx-lab/FluxDown/releases/latest) 或 [**fluxdown.com**](https://fluxdown.com/#download)）：
 
 | 平台 | 安裝套件 |
 |---|---|
@@ -85,11 +95,14 @@
 | **macOS**（Intel / Apple Silicon） | `.dmg` · 免安裝版 `.tar.gz` |
 | **Linux**（x64） | `.AppImage` · `.deb` · Arch `.pkg.tar.zst` · 免安裝版 `.tar.gz` |
 | **Android**（arm64-v8a / armeabi-v7a / x86_64） | 分架構 `.apk` · 通用 `.apk` |
-| **NAS / 伺服器**（無頭模式，x64 / ARM64） | [Docker](https://ghcr.io/zerx-lab/fluxdown-server) · 群暉 DSM 6/7 `.spk` · QNAP `.qpkg` · OpenWrt `.apk`（25.12 起）/ `.ipk` · Unraid CA 範本 · CasaOS / ZimaOS 應用商店 |
+| **iOS**（arm64） | TestFlight 公測版（商店版，不含 BT/eD2K/外掛） · 側載完整版未簽章 `.ipa`（AltStore / SideStore / Sideloadly） |
+| **NAS / 伺服器**（無頭模式，x64 / ARM64） | [Docker](https://ghcr.io/zerx-lab/fluxdown-server) · 群暉 DSM 6/7 `.spk` · QNAP `.qpkg` · 飛牛 fnOS `.fpk` · OpenWrt `.apk`（25.12 起）/ `.ipk` · Unraid CA 範本 · CasaOS / ZimaOS 應用商店 |
 
 ### 瀏覽器擴充功能
 
-安裝擴充功能後，FluxDown 會自動接管瀏覽器下載：
+> **本 Fork 使用者注意**：請優先依 [**FORK-INSTALL.md**](FORK-INSTALL.md) 下載本 repo `Fork Windows build` 產出的 `FluxDown-fork-chrome-extension`，以開發人員模式載入未封裝項目（程式碼固定於本 repo 版本、不會自動更新），**請勿同時安裝下方線上商店版**（兩者 ID 相同，會互相覆蓋）。
+
+安裝擴充功能後，FluxDown 會自動接管瀏覽器下載（以下為上游官方商店連結）：
 
 [<img src="https://img.shields.io/badge/Chrome-Web%20Store-4285F4?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Chrome Web Store" />](https://chromewebstore.google.com/detail/fluxdown/meleenglfggcmcajknpeeeiobnpfmahc)
 [<img src="https://img.shields.io/badge/Edge-Add--ons-0078D4?style=for-the-badge&logo=microsoftedge&logoColor=white" alt="Edge Add-ons" />](https://microsoftedge.microsoft.com/addons/detail/fluxdown/nglkkjbogjghekbhhcnccnpfedjbdhhd)
@@ -101,7 +114,7 @@
 
 目前的無頭服務採用 **`fluxdown-agent --server` + `fluxdownd`**，並內嵌 Web 管理介面。Docker 映像檔維持 `ghcr.io/zerx-lab/fluxdown-server` 名稱。
 
-複製儲存庫後，可使用內附的 [Compose 設定](docker/docker-compose.yml)：
+複製本 repo 後，可使用內附的 [Compose 設定](docker/docker-compose.yml)：
 
 ```shell
 docker compose -f docker/docker-compose.yml up -d
@@ -138,7 +151,7 @@ fluxdown add --local "https://example.com/file.zip"
 | MCP | `/mcp` | AI 代理工具 |
 | 官方 UI 協定 | `/rpc`（WebSocket） | GPUI/Web 閘道，與 aria2 API 不同 |
 
-桌面端預設監聽 `127.0.0.1:17800`，管理 API 與 MCP 需手動開啟；server 模式預設同時啟用兩者，並要求提供存取金鑰。REST 契約詳見 [OpenAPI 規格](website-v2/public/openapi.json)。
+桌面端預設監聽 `127.0.0.1:17800`，管理 API 與 MCP 需手動開啟；server 模式預設同時啟用兩者，並要求提供存取金鑰。**本 fork 安全加固**：未設定存取金鑰（token）時，`aria2.addUri` 與 `aria2.addTorrent` 會拒絕帶有 `dir` 的請求，防止本機未授權呼叫者將檔案寫入任意目錄。REST 契約詳見 [OpenAPI 規格](website-v2/public/openapi.json)。
 
 ## MCP 伺服器（Model Context Protocol）
 
@@ -199,7 +212,7 @@ flowchart TD
 ```
 
 - **daemon 掌管下載事實：** 引擎、下載資料庫、佇列、RSS、外掛與 Webhook。
-- **agent 負責外部整合：** UI 閘道、FluxCloud 帳號與同步、裝置協同、瀏覽器攔截、桌面系統列與生命週期管理。
+- **agent 負責外部整合：** UI 閘道、FluxCloud 帳號與同步、裝置協同、瀏覽器攔截、桌面系統匣與生命週期管理。
 - **共用協定契約：** `native/protocol` 定義與傳輸無關的 DTO、方法與事件；`native/api` 透過 `ApiHost` 提供 REST、aria2 與 MCP，不依賴引擎。
 - **引擎獨立性：** 透過 `EventSink` 與 `HostSelection` 對接宿主。同一資料目錄同時僅允許單一引擎寫入；架構圖呈現的是可選宿主，並非多個宿主同時寫入同一資料庫。
 
@@ -217,11 +230,11 @@ flowchart TD
 
 ## 從原始碼建置
 
-請先安裝 [Rust 工具鏈](https://www.rust-lang.org/tools/install) 與各平台的原生建置工具（Windows 使用 MSVC，macOS 使用 Xcode 命令列工具）。Linux 桌面端建置另需圖形、音訊與系統列開發函式庫，維護中的 Ubuntu 套件清單請見 [CI 設定](.github/workflows/ci.yml)。Web UI 需要 [Bun](https://bun.sh)；Android 使用 Android Studio 內建 JBR、Android SDK/NDK 與 `cargo-ndk`；iOS 使用 Xcode。
+請先安裝 [Rust 工具鏈](https://www.rust-lang.org/tools/install) 與各平台的原生建置工具（Windows 使用 MSVC，macOS 使用 Xcode 命令列工具）。Linux 桌面端建置另需圖形、音訊與系統匣開發函式庫，維護中的 Ubuntu 套件清單請見 [CI 設定](.github/workflows/ci.yml)。Web UI 需要 [Bun](https://bun.sh)；Android 使用 Android Studio 內建 JBR、Android SDK/NDK 與 `cargo-ndk`；iOS 使用 Xcode。
 
 ```shell
-# 複製開發分支（main = 日常開發，stable = 穩定版本）
-git clone -b main https://github.com/zerx-lab/FluxDown.git
+# 複製本 fork（main 追蹤上游穩定版 tag 並包含安全加固；不需本機開發工具的雲端建置方式見 FORK-INSTALL.md）
+git clone -b main https://github.com/ZLO-25/FluxDown.git
 cd FluxDown
 ```
 
@@ -268,7 +281,7 @@ Android 專案位於 `mobile/Android`，iOS 專案位於 `mobile/FluxDown`；兩
 ```shell
 # Android：將 JAVA_HOME 指向 Android Studio 內建 JBR
 (cd mobile/Android && ./gradlew :core:testDebugUnitTest :bridge:testDebugUnitTest :app:assembleDebug)
-# iOS：從儲存庫根目錄執行
+# iOS：從本 repo 根目錄執行
 mobile/FluxDown/scripts/build-core.sh
 (cd mobile/FluxDown && xcodebuild build -project FluxDown.xcodeproj -scheme FluxDown -destination 'generic/platform=iOS Simulator')
 ```
@@ -291,17 +304,17 @@ cargo test -p fluxdown_mobile        # 原生行動端共享核心
 
 ## 參與貢獻與社群
 
-- **Bug 回報 / 功能建議** —— [GitHub Issues](https://github.com/zerx-lab/FluxDown/issues) 或[官網意見回饋頁](https://fluxdown.com/feedback)
-- **QQ 群** —— [832143651](https://fluxdown.com/qq-group)
+- **上游專案回饋** —— [GitHub Issues](https://github.com/zerx-lab/FluxDown/issues) 或[官網意見回饋頁](https://fluxdown.com/feedback)
+- **上游 QQ 群** —— [832143651](https://fluxdown.com/qq-group)
 
-歡迎提交 Pull Request！請從 `main` 建立分支並將 PR 指向 `main` —— `main` 為開發分支，`stable` 僅追蹤穩定版本（由維護者自 `main` 合併推進）。提交前請確保通過以下檢查：
+**本 Fork 分支與維護說明**：本 repo（`ZLO-25/FluxDown`）僅維護 `main` 分支，並只從上游穩定版 tag（如 `v0.6.8`）同步更新，同步步驟請見 [FORK.md](FORK.md)（切勿推送 `v*` tag，以免觸發發版工作流）。若要向上游 `zerx-lab/FluxDown` 貢獻功能，請從上游 `main` 建立分支並將 PR 指向 `main`（上游的 `stable` 僅由維護者自 `main` 合併推進）。提交程式碼前請確保通過：
 
 ```shell
 cargo fmt --check
 cargo clippy --workspace --all-targets -- -D warnings
 ```
 
-完整流程請參閱 [CONTRIBUTING.md](CONTRIBUTING.md)。
+上游完整貢獻流程請參閱 [CONTRIBUTING.md](CONTRIBUTING.md)。
 
 ## 授權條款
 
@@ -311,6 +324,6 @@ cargo clippy --workspace --all-targets -- -D warnings
 
 **如果 FluxDown 為你節省了時間，歡迎點顆 Star —— 讓更多人發現這個專案。**
 
-Made by [zerx-lab](https://github.com/zerx-lab)
+Upstream by [zerx-lab](https://github.com/zerx-lab) · Fork maintained at [ZLO-25/FluxDown](https://github.com/ZLO-25/FluxDown)
 
 </div>

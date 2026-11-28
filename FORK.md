@@ -18,10 +18,11 @@
 | 更新站點可在建置期用 `FLUXDOWN_UPDATE_BASE_URLS` 覆寫 | `native/agent/src/update/release.rs` | fork 自行發版時不回官方站抓更新 |
 | `dash-mpd` 升到 0.20 | `native/engine/Cargo.toml`、`Cargo.lock` | 換掉 quick-xml 0.39（RUSTSEC-2026-0194 / 0195，惡意 DASH 清單可拖垮解析） |
 
-除了上表與本檔，其餘內容與官方該版本逐位元相同。檢查方式：
+除了上表、`Cargo.lock`、本 fork 專用的建置與輔助工具（`.github/workflows/fork-windows-build.yml`、`fork-tools/轉成MP3.bat`）以及文件（`FORK.md`、`FORK-INSTALL.md`、`README*.md`）之外，其餘程式碼與官方該版本相同。檢查方式：
 
 ```bash
-git diff --stat v0.6.8 HEAD    # 應只列出上表的檔案、Cargo.lock 與 FORK.md
+git fetch https://github.com/zerx-lab/FluxDown.git tag v0.6.8   # 若本機尚無該 tag
+git diff --stat v0.6.8 HEAD    # 應只列出上述檔案
 ```
 
 ## 這些改動的限制

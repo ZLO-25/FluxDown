@@ -11,10 +11,10 @@
 [![Latest Release](https://img.shields.io/github/v/release/zerx-lab/FluxDown?style=flat-square&color=06b6d4&label=release)](https://github.com/zerx-lab/FluxDown/releases/latest)
 [![Downloads](https://img.shields.io/github/downloads/zerx-lab/FluxDown/total?style=flat-square&color=22c55e)](https://github.com/zerx-lab/FluxDown/releases)
 [![License: AGPL-3.0](https://img.shields.io/badge/license-AGPL--3.0-blue?style=flat-square)](LICENSE)
-[![Platform](https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux%20%7C%20NAS%20%7C%20Android-8b5cf6?style=flat-square)](#installation)
+[![Platform](https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux%20%7C%20NAS%20%7C%20Android%20%7C%20iOS-8b5cf6?style=flat-square)](#installation)
 [![Rust](https://img.shields.io/badge/engine-Rust-f74c00?style=flat-square&logo=rust)](native/engine)
 [![GPUI](https://img.shields.io/badge/desktop-GPUI-f74c00?style=flat-square&logo=rust)](crates/app)
-[![Android](https://img.shields.io/badge/mobile-Kotlin%20%2B%20Swift-02569B?style=flat-square)](mobile)
+[![Mobile](https://img.shields.io/badge/mobile-Kotlin%20%2B%20Swift-02569B?style=flat-square)](mobile)
 [![MCP Server](https://glama.ai/mcp/servers/zerx-lab/FluxDown/badges/score.svg)](https://glama.ai/mcp/servers/zerx-lab/FluxDown)
 
 [![Awesome Rust](https://img.shields.io/badge/Awesome-Rust-orange?logo=rust&style=flat-square)](https://github.com/rust-unofficial/awesome-rust#utilities)
@@ -33,6 +33,14 @@
 </div>
 
 ---
+
+> [!IMPORTANT]
+> **About This Fork (`ZLO-25/FluxDown`)**
+> This repository is a security- and privacy-hardened fork of upstream [zerx-lab/FluxDown](https://github.com/zerx-lab/FluxDown). It tracks upstream **stable release tags** only (currently synced to `v0.6.8`), rather than unverified pre-release development commits.
+> - **Installation guide**: [**FORK-INSTALL.md**](FORK-INSTALL.md) — step-by-step instructions (Traditional Chinese) to build on GitHub Actions, verify via SHA-256 & VirusTotal, and install the Windows portable build + self-built Chrome extension on a clean PC
+> - **Differences & maintenance**: [**FORK.md**](FORK.md) — full list of fork hardening changes (`analytics_enabled` opt-in by default, aria2 `dir` rejection without token, Windows installer Authenticode check, overridable update base URLs, `dash-mpd` 0.20 upgrade), known dependency advisories and upstream sync steps
+> - **Extra utility**: [**`fork-tools/轉成MP3.bat`**](fork-tools/轉成MP3.bat) — standalone Windows batch script to extract audio tracks from videos to MP3 (drag-and-drop or folder batch mode)
+> - **Important usage notes**: **Do not click "Update" inside the app** (and keep silent auto-update disabled), or it will install the upstream build over this fork; load the self-built Chrome extension from this repo's Actions artifact and **do not install the store version alongside it**.
 
 ## Highlights
 
@@ -59,7 +67,7 @@
 | **Remote Devices** | Optional FluxCloud account, settings sync and remote task management, plus LAN device pairing and direct connections |
 | **APIs & CLI** | REST/OpenAPI, aria2-compatible JSON-RPC, MCP with 12 tools, and a CLI for scripts or standalone downloads |
 
-**Privacy:** local downloads do not require a FluxCloud account. Cloud features are optional. Anonymous installation and daily-active statistics are controlled by `analytics_enabled` and can be disabled; they do not collect download/task information. This is not a zero-telemetry application.
+**Privacy:** local downloads do not require a FluxCloud account, and cloud features are optional. In this fork, anonymous installation and daily-active statistics (`analytics_enabled`) are **disabled by default (opt-in)** across all clients and the database — no analytics ID is generated or sent unless explicitly enabled (and the `Fork Windows build` binary does not bundle an analytics app key); even when enabled, they never collect download or task information. BitTorrent anti-leech peer violation evidence reporting is likewise **disabled by default** and requires a signed-in account plus explicit UI consent (never reported for private torrents, and contains no filenames, paths or torrent names).
 
 ## FluxDown vs. IDM
 
@@ -67,7 +75,7 @@
 |---|:---:|:---:|
 | Price | **Free & open source** | $24.95 + renewals |
 | Open source | Yes (AGPL-3.0) | No |
-| Platforms | Windows / macOS / Linux / NAS / Android | Windows only |
+| Platforms | Windows / macOS / Linux / NAS / Android / iOS | Windows only |
 | BitTorrent & magnet | Yes | No |
 | eD2K / eMule links | Yes | No |
 | HLS / DASH streaming | Yes | Partial |
@@ -77,7 +85,9 @@
 
 ## Installation
 
-Grab the latest build from [**GitHub Releases**](https://github.com/zerx-lab/FluxDown/releases/latest) or [**fluxdown.com**](https://fluxdown.com/#download):
+> **Installing This Fork**: This repository does not publish GitHub Releases. To get the hardened Windows portable build and self-built Chrome extension, run or download the **Fork Windows build** workflow artifact from this repo's Actions tab and follow [**FORK-INSTALL.md**](FORK-INSTALL.md) (do not use in-app update after installing, or it will overwrite this fork with the upstream release).
+
+Upstream official release channels ([**GitHub Releases**](https://github.com/zerx-lab/FluxDown/releases/latest) or [**fluxdown.com**](https://fluxdown.com/#download)):
 
 | Platform | Packages |
 |---|---|
@@ -85,11 +95,14 @@ Grab the latest build from [**GitHub Releases**](https://github.com/zerx-lab/Flu
 | **macOS** (Intel / Apple Silicon) | `.dmg` · portable `.tar.gz` |
 | **Linux** (x64) | `.AppImage` · `.deb` · Arch `.pkg.tar.zst` · portable `.tar.gz` |
 | **Android** (arm64-v8a / armeabi-v7a / x86_64) | per-ABI `.apk` · universal `.apk` |
-| **NAS / Server** (headless, x64 / ARM64) | [Docker](https://ghcr.io/zerx-lab/fluxdown-server) · Synology DSM 6/7 `.spk` · QNAP `.qpkg` · OpenWrt `.apk` (25.12+) / `.ipk` · Unraid CA template · CasaOS / ZimaOS app store |
+| **iOS** (arm64) | TestFlight beta (store build, without BT/eD2K/plugins) · unsigned full `.ipa` for sideloading (AltStore / SideStore / Sideloadly) |
+| **NAS / Server** (headless, x64 / ARM64) | [Docker](https://ghcr.io/zerx-lab/fluxdown-server) · Synology DSM 6/7 `.spk` · QNAP `.qpkg` · fnOS `.fpk` · OpenWrt `.apk` (25.12+) / `.ipk` · Unraid CA template · CasaOS / ZimaOS app store |
 
 ### Browser Extension
 
-Install the extension so FluxDown takes over browser downloads automatically:
+> **Note for Fork Users**: Load the `FluxDown-fork-chrome-extension` artifact produced by this repo's `Fork Windows build` workflow as an unpacked extension in Developer Mode per [**FORK-INSTALL.md**](FORK-INSTALL.md) (pinned to this repo's code with no remote auto-updates). **Do not install the store version alongside it** — both share the same Extension ID and will overwrite each other.
+
+Install the extension so FluxDown takes over browser downloads automatically (upstream store links below):
 
 [<img src="https://img.shields.io/badge/Chrome-Web%20Store-4285F4?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Chrome Web Store" />](https://chromewebstore.google.com/detail/fluxdown/meleenglfggcmcajknpeeeiobnpfmahc)
 [<img src="https://img.shields.io/badge/Edge-Add--ons-0078D4?style=for-the-badge&logo=microsoftedge&logoColor=white" alt="Edge Add-ons" />](https://microsoftedge.microsoft.com/addons/detail/fluxdown/nglkkjbogjghekbhhcnccnpfedjbdhhd)
@@ -138,7 +151,7 @@ Standalone mode cannot share a data directory with a running engine: stop the se
 | MCP | `/mcp` | AI-agent tools |
 | Official UI protocol | `/rpc` (WebSocket) | GPUI/Web gateway; distinct from the aria2 API |
 
-Desktop defaults to `127.0.0.1:17800`, with management API and MCP disabled until enabled. Server mode enables both by default and requires an access key. See the [OpenAPI specification](website-v2/public/openapi.json) for the REST contract.
+Desktop defaults to `127.0.0.1:17800`, with management API and MCP disabled until enabled. Server mode enables both by default and requires an access key. **Fork hardening**: when no access key (RPC token) is configured, `aria2.addUri` and `aria2.addTorrent` reject requests specifying `dir` so unauthenticated local callers cannot write files to arbitrary directories. See the [OpenAPI specification](website-v2/public/openapi.json) for the REST contract.
 
 ## MCP Server (Model Context Protocol)
 
@@ -220,8 +233,8 @@ flowchart TD
 Start with the [Rust toolchain](https://www.rust-lang.org/tools/install) and your platform's native build tools (MSVC on Windows, Xcode command-line tools on macOS). Linux desktop builds also need graphics, audio and tray development libraries; the maintained Ubuntu package list is in [CI](.github/workflows/ci.yml). [Bun](https://bun.sh) is needed for the Web UI. Android uses Android Studio's JBR, Android SDK/NDK and `cargo-ndk`; iOS uses Xcode.
 
 ```shell
-# Clone the development branch (main = active development, stable = stable releases)
-git clone -b main https://github.com/zerx-lab/FluxDown.git
+# Clone this fork (main tracks upstream stable release tags + fork hardening; see FORK-INSTALL.md for cloud builds via GitHub Actions)
+git clone -b main https://github.com/ZLO-25/FluxDown.git
 cd FluxDown
 ```
 
@@ -291,17 +304,17 @@ cargo test -p fluxdown_mobile        # Shared native mobile core
 
 ## Contributing & Community
 
-- **Bug reports / feature requests** — [GitHub Issues](https://github.com/zerx-lab/FluxDown/issues) or the [website feedback page](https://fluxdown.com/feedback)
-- **QQ Group** — [832143651](https://fluxdown.com/qq-group)
+- **Upstream bug reports / feature requests** — [GitHub Issues](https://github.com/zerx-lab/FluxDown/issues) or the [website feedback page](https://fluxdown.com/feedback)
+- **Upstream QQ Group** — [832143651](https://fluxdown.com/qq-group)
 
-Pull requests are welcome! Branch off `main` and target `main` — it is the development branch, while `stable` only tracks stable releases (maintainers advance it from `main`). Before submitting, please make sure:
+**Fork branch & maintenance policy**: This fork (`ZLO-25/FluxDown`) maintains only `main`, syncing exclusively from upstream stable tags (such as `v0.6.8`) — see [FORK.md](FORK.md) for sync instructions, and do not push `v*` tags to this fork. To contribute features upstream to `zerx-lab/FluxDown`, branch off upstream `main` and target `main` (upstream `stable` only tracks stable releases). Before submitting code, make sure:
 
 ```shell
 cargo fmt --check
 cargo clippy --workspace --all-targets -- -D warnings
 ```
 
-See [CONTRIBUTING.md](CONTRIBUTING.md) for the full workflow.
+See [CONTRIBUTING.md](CONTRIBUTING.md) for the upstream contribution workflow.
 
 ## License
 
@@ -311,6 +324,6 @@ Distributed under the [GNU Affero General Public License v3.0](LICENSE).
 
 **If FluxDown saves you time, consider giving it a Star — it helps more people discover the project.**
 
-Made by [zerx-lab](https://github.com/zerx-lab)
+Upstream by [zerx-lab](https://github.com/zerx-lab) · Fork maintained at [ZLO-25/FluxDown](https://github.com/ZLO-25/FluxDown)
 
 </div>
